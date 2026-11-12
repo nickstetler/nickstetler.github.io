@@ -1,0 +1,82 @@
+/* Shared styles for every page on the site. */
+
+body {
+  font-family: 'EB Garamond', 'Garamond', 'Georgia', 'Palatino Linotype', 'Book Antiqua', serif;
+  max-width: 700px;
+  margin: 60px auto;
+  line-height: 1.75;
+  font-size: 17px;
+  background-color: #fdf6e3;
+  color: #111;
+  padding: 20px;
+}
+
+nav ul {
+  background: #222;
+  padding: 10px 0;
+  list-style: none;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: left;
+  margin: 0 0 40px 0;
+}
+
+nav ul li {
+  margin: 0 20px;
+}
+
+nav ul li a {
+  color: #eee;
+  font-weight: 600;
+  font-size: 16px;
+  letter-spacing: 0.5px;
+}
+
+h1, h2 {
+  font-family: 'EB Garamond', serif;
+  font-weight: normal;
+  color: #222;
+  margin-top: 1.5em;
+}
+
+section {
+  margin-bottom: 60px;
+}
+
+article {
+  margin-bottom: 80px;
+}
+
+a {
+  color: #005999;
+  text-decoration: none;
+}
+
+nav ul li a:hover,
+a:hover {
+  text-decoration: underline;
+}
+
+article ul {
+  padding-left: 1.5em;
+  list-style-type: disc;
+}
+
+/* Papers list */
+.papers {
+  padding-left: 1.2rem;
+}
+
+.papers li {
+  margin-bottom: 1.2rem;
+}
+
+.papers .title {
+  font-weight: bold;
+  font-size: 1.1rem;
+}
+
+.papers .desc {
+  font-style: italic;
+  color: #555;
+}
