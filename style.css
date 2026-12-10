@@ -6,8 +6,6 @@
   --text: #1c1b19;
   --muted: #6b675f;
   --rule: #ddd7cb;
-  --link: #1d4e89;
-  --link-hover: #0f2f57;
   --bg: #fdfbf6;
 }
 
@@ -16,9 +14,7 @@
     --text: #e8e4db;
     --muted: #a39e94;
     --rule: #3d3a34;
-    --link: #93b8e8;
-    --link-hover: #bcd4f3;
-    --bg: #1b1a18;
+        --bg: #1b1a18;
   }
 }
 
@@ -77,8 +73,7 @@ nav a {
 }
 
 nav a[aria-current="page"] {
-  color: var(--text);
-  text-decoration: none;
+  color: var(--muted);
 }
 
 /* Headings */
@@ -119,15 +114,21 @@ p + ul {
   margin-top: 1rem;
 }
 
+/* Links are set in small caps in the text color, the way books mark
+   cross-references; an underline appears on hover or keyboard focus. */
+
 a {
-  color: var(--link);
-  text-decoration: underline;
-  text-decoration-thickness: 1px;
-  text-underline-offset: 0.15em;
+  color: inherit;
+  text-decoration: none;
+  font-variant-caps: small-caps;
+  letter-spacing: 0.03em;
 }
 
-a:hover {
-  color: var(--link-hover);
+a:hover,
+a:focus-visible {
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.18em;
 }
 
 ul {
