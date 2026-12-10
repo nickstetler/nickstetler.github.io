@@ -76,6 +76,10 @@ article ul {
   font-size: 1.1rem;
 }
 
+.papers .cite {
+  color: #444;
+}
+
 .papers .desc {
   font-style: italic;
   color: #555;
