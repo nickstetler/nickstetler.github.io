@@ -1,86 +1,159 @@
 /* Shared styles for every page on the site. */
 
+:root {
+  --text: #1f1f1f;
+  --muted: #6b6b6b;
+  --rule: #e2ded6;
+  --link: #1d4e89;
+  --link-hover: #0f2f57;
+  --bg: #fffefb;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --text: #e6e3dc;
+    --muted: #a19d95;
+    --rule: #3a3833;
+    --link: #8db4e8;
+    --link-hover: #b9d2f3;
+    --bg: #1b1a18;
+  }
+}
+
+html {
+  -webkit-text-size-adjust: 100%;
+}
+
 body {
-  font-family: 'EB Garamond', 'Garamond', 'Georgia', 'Palatino Linotype', 'Book Antiqua', serif;
-  max-width: 700px;
-  margin: 60px auto;
-  line-height: 1.75;
-  font-size: 17px;
-  background-color: #fdf6e3;
-  color: #111;
-  padding: 20px;
+  margin: 0 auto;
+  max-width: 38rem;
+  padding: 3.5rem 1.25rem 4rem;
+  background: var(--bg);
+  color: var(--text);
+  font-family: 'EB Garamond', Georgia, 'Times New Roman', serif;
+  font-size: 1.2rem;
+  line-height: 1.6;
 }
 
-nav ul {
-  background: #222;
-  padding: 10px 0;
-  list-style: none;
-  display: flex;
-  flex-wrap: wrap;
-  justify-content: left;
-  margin: 0 0 40px 0;
+@media (max-width: 600px) {
+  body {
+    padding-top: 1.75rem;
+    font-size: 1.15rem;
+  }
 }
 
-nav ul li {
-  margin: 0 20px;
+/* Header: name, then plain text links */
+
+header {
+  margin-bottom: 2.5rem;
+  padding-bottom: 1rem;
+  border-bottom: 1px solid var(--rule);
 }
 
-nav ul li a {
-  color: #eee;
-  font-weight: 600;
-  font-size: 16px;
-  letter-spacing: 0.5px;
-}
-
-h1, h2 {
-  font-family: 'EB Garamond', serif;
-  font-weight: normal;
-  color: #222;
-  margin-top: 1.5em;
-}
-
-section {
-  margin-bottom: 60px;
-}
-
-article {
-  margin-bottom: 80px;
-}
-
-a {
-  color: #005999;
+.site-name {
+  display: inline-block;
+  margin-bottom: 0.35rem;
+  font-size: 1.6rem;
+  color: var(--text);
   text-decoration: none;
 }
 
-nav ul li a:hover,
-a:hover {
-  text-decoration: underline;
+.site-name:hover {
+  color: var(--text);
+  text-decoration: none;
 }
 
-article ul {
-  padding-left: 1.5em;
-  list-style-type: disc;
+nav a {
+  margin-right: 1.1rem;
+}
+
+nav a[aria-current="page"] {
+  color: var(--text);
+  text-decoration: none;
+}
+
+/* Text */
+
+h1, h2, h3 {
+  font-weight: normal;
+  line-height: 1.25;
+}
+
+h1 {
+  margin: 0 0 1.25rem;
+  font-size: 1.9rem;
+}
+
+h2 {
+  margin: 2.5rem 0 0.75rem;
+  font-size: 1.4rem;
+}
+
+p {
+  margin: 0 0 1rem;
+}
+
+a {
+  color: var(--link);
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.15em;
+}
+
+a:hover {
+  color: var(--link-hover);
+}
+
+ul {
+  padding-left: 1.25rem;
+}
+
+li {
+  margin-bottom: 0.4rem;
+}
+
+.muted {
+  color: var(--muted);
+}
+
+/* Long pieces on Thoughts and Books */
+
+article + article {
+  margin-top: 3rem;
+  padding-top: 0.5rem;
+  border-top: 1px solid var(--rule);
+}
+
+.contents {
+  margin-bottom: 2.5rem;
 }
 
 /* Papers list */
+
 .papers {
-  padding-left: 1.2rem;
+  list-style: none;
+  padding: 0;
 }
 
 .papers li {
-  margin-bottom: 1.2rem;
-}
-
-.papers .title {
-  font-weight: bold;
-  font-size: 1.1rem;
+  margin-bottom: 1.5rem;
 }
 
 .papers .cite {
-  color: #444;
+  display: block;
+  color: var(--muted);
 }
 
-.papers .desc {
-  font-style: italic;
-  color: #555;
+/* Footer */
+
+footer {
+  margin-top: 4rem;
+  padding-top: 1rem;
+  border-top: 1px solid var(--rule);
+  color: var(--muted);
+  font-size: 1rem;
+}
+
+footer a {
+  color: var(--muted);
 }
