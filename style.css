@@ -1,21 +1,23 @@
-/* Shared styles for every page on the site. */
+/* Shared styles for every page on the site.
+   Set like a book: bold headings, a comfortable reading size, and
+   paragraphs that run together with an indent instead of a gap. */
 
 :root {
-  --text: #1f1f1f;
-  --muted: #6b6b6b;
-  --rule: #e2ded6;
+  --text: #1c1b19;
+  --muted: #6b675f;
+  --rule: #ddd7cb;
   --link: #1d4e89;
   --link-hover: #0f2f57;
-  --bg: #fffefb;
+  --bg: #fdfbf6;
 }
 
 @media (prefers-color-scheme: dark) {
   :root {
-    --text: #e6e3dc;
-    --muted: #a19d95;
-    --rule: #3a3833;
-    --link: #8db4e8;
-    --link-hover: #b9d2f3;
+    --text: #e8e4db;
+    --muted: #a39e94;
+    --rule: #3d3a34;
+    --link: #93b8e8;
+    --link-hover: #bcd4f3;
     --bg: #1b1a18;
   }
 }
@@ -26,45 +28,52 @@ html {
 
 body {
   margin: 0 auto;
-  max-width: 38rem;
-  padding: 3.5rem 1.25rem 4rem;
+  max-width: 34rem;
+  padding: 4rem 1.25rem 4rem;
   background: var(--bg);
   color: var(--text);
   font-family: 'EB Garamond', Georgia, 'Times New Roman', serif;
-  font-size: 1.2rem;
-  line-height: 1.6;
+  font-size: 1.3rem;
+  line-height: 1.5;
+  font-kerning: normal;
+  font-variant-ligatures: common-ligatures;
+  font-variant-numeric: oldstyle-nums;
 }
 
 @media (max-width: 600px) {
   body {
-    padding-top: 1.75rem;
-    font-size: 1.15rem;
+    padding-top: 2rem;
+    font-size: 1.2rem;
   }
 }
 
-/* Header: name, then plain text links */
+/* Header: name and links, centered like a book's title page */
 
 header {
-  margin-bottom: 2.5rem;
-  padding-bottom: 1rem;
-  border-bottom: 1px solid var(--rule);
+  margin-bottom: 3rem;
+  text-align: center;
 }
 
 .site-name {
   display: inline-block;
-  margin-bottom: 0.35rem;
-  font-size: 1.6rem;
+  margin-bottom: 0.4rem;
+  font-size: 1.5rem;
+  font-variant: small-caps;
+  letter-spacing: 0.08em;
   color: var(--text);
   text-decoration: none;
 }
 
 .site-name:hover {
   color: var(--text);
-  text-decoration: none;
+}
+
+nav {
+  font-size: 1.05rem;
 }
 
 nav a {
-  margin-right: 1.1rem;
+  margin: 0 0.6rem;
 }
 
 nav a[aria-current="page"] {
@@ -72,25 +81,42 @@ nav a[aria-current="page"] {
   text-decoration: none;
 }
 
-/* Text */
+/* Headings */
 
 h1, h2, h3 {
-  font-weight: normal;
-  line-height: 1.25;
+  font-weight: 700;
+  line-height: 1.2;
 }
 
 h1 {
-  margin: 0 0 1.25rem;
-  font-size: 1.9rem;
+  margin: 0 0 1.5rem;
+  font-size: 2rem;
+  text-align: center;
 }
 
 h2 {
-  margin: 2.5rem 0 0.75rem;
-  font-size: 1.4rem;
+  margin: 2.25rem 0 0.75rem;
+  font-size: 1.35rem;
 }
 
+/* Body text: no space between paragraphs; each one after the first
+   starts with an indent, the way printed books do it. */
+
 p {
-  margin: 0 0 1rem;
+  margin: 0;
+  text-align: justify;
+  hyphens: auto;
+  -webkit-hyphens: auto;
+  text-wrap: pretty;
+}
+
+p + p {
+  text-indent: 1.5em;
+}
+
+ul + p,
+p + ul {
+  margin-top: 1rem;
 }
 
 a {
@@ -105,27 +131,33 @@ a:hover {
 }
 
 ul {
+  margin: 0 0 1rem;
   padding-left: 1.25rem;
 }
 
 li {
-  margin-bottom: 0.4rem;
+  margin-bottom: 0.35rem;
 }
 
 .muted {
   color: var(--muted);
 }
 
-/* Long pieces on Thoughts and Books */
+/* Long pieces on Thoughts and Books, separated by a centered ornament */
 
-article + article {
-  margin-top: 3rem;
-  padding-top: 0.5rem;
-  border-top: 1px solid var(--rule);
+article + article::before {
+  content: "⁂";
+  display: block;
+  margin: 2.5rem 0 0.5rem;
+  text-align: center;
+  color: var(--muted);
 }
 
 .contents {
+  list-style: none;
+  padding: 0;
   margin-bottom: 2.5rem;
+  text-align: center;
 }
 
 /* Papers list */
@@ -137,6 +169,9 @@ article + article {
 
 .papers li {
   margin-bottom: 1.5rem;
+  text-align: justify;
+  hyphens: auto;
+  -webkit-hyphens: auto;
 }
 
 .papers .cite {
@@ -152,8 +187,19 @@ footer {
   border-top: 1px solid var(--rule);
   color: var(--muted);
   font-size: 1rem;
+  text-align: center;
 }
 
 footer a {
   color: var(--muted);
+}
+
+/* Justified text leaves big gaps between words on a narrow screen,
+   so phones get left-aligned text instead. */
+
+@media (max-width: 600px) {
+  p,
+  .papers li {
+    text-align: left;
+  }
 }
