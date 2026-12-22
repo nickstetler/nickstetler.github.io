@@ -180,6 +180,49 @@ article + article::before {
   color: var(--muted);
 }
 
+/* Book page */
+
+.subtitle {
+  margin-top: -0.75rem;
+  text-align: center;
+  font-style: italic;
+  color: var(--muted);
+}
+
+.subtitle + p {
+  margin-top: 1.5rem;
+  text-indent: 0;
+}
+
+.read {
+  margin-top: 1rem;
+  text-align: center;
+  text-indent: 0;
+}
+
+.read .muted {
+  font-size: 1rem;
+}
+
+.toc {
+  list-style: none;
+  padding: 0;
+}
+
+.toc li {
+  display: flex;
+  justify-content: space-between;
+  gap: 1rem;
+}
+
+.toc .part {
+  margin-top: 0.75rem;
+}
+
+.toc .pg {
+  color: var(--muted);
+}
+
 /* Footer */
 
 footer {
