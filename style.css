@@ -356,7 +356,11 @@ article > h2:first-child {
 }
 
 .toc .part {
-  margin-top: 0.75rem;
+  font-weight: 600;
+}
+
+.toc li:not(.part) + .part {
+  margin-top: 1.5rem;
 }
 
 /* Footer */
